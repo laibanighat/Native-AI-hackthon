@@ -1,0 +1,23 @@
+/**
+ * Home Page - Redirect to signup or dashboard based on auth status
+ */
+
+"use client";
+
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { isAuthenticated } from "@/lib/auth";
+
+export default function Home() {
+  const router = useRouter();
+
+  useEffect(() => {
+    if (isAuthenticated()) {
+      router.push("/dashboard");
+    } else {
+      router.push("/auth/signin");
+    }
+  }, [router]);
+
+  return null;
+}
