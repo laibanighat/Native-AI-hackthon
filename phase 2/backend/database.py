@@ -3,6 +3,10 @@ from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
 from sqlalchemy.orm import sessionmaker
 from config import settings
 
+# Import models to populate SQLModel.metadata
+# This must be done before create_async_engine for table creation
+from models import Task  # noqa: F401
+
 # Create async engine
 engine = create_async_engine(
     settings.DATABASE_URL,

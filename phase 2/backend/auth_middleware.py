@@ -13,7 +13,6 @@ Key responsibilities:
 """
 
 import jwt
-import time
 from fastapi import Request, HTTPException
 from fastapi.responses import JSONResponse
 from starlette.middleware.base import BaseHTTPMiddleware
